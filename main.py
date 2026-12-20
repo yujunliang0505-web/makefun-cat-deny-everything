@@ -16,7 +16,11 @@ CANDIDATES = (Path("/output"), ROOT / "output")
 
 
 def check_png(path: Path) -> None:
-    """Fail loudly unless path is a PNG within the 1 MiB gate limit."""
+    """Fail loudly unless path is a 1024x1024 PNG within 1 MiB.
+
+    The gate reads one square picture, so a wrong-sized or
+    oversized file is rejected here instead of at submission.
+    """
     data = path.read_bytes()
     if not data.startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError(f"{path} is not a PNG file")
